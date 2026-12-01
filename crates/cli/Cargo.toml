@@ -1,0 +1,25 @@
+[package]
+name = "nanofaas-cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nanofaas"
+path = "src/main.rs"
+
+[features]
+default = []
+
+[dependencies]
+nanofaas-protocol = { path = "../protocol" }
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml = "0.9"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json"] }
+tokio.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
